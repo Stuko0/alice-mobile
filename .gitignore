@@ -28,3 +28,6 @@ Thumbs.db
 # Test / coverage
 coverage/
 *.lcov
+
+# Local release artifacts (scripts/build_apk.sh copies here)
+dist/
