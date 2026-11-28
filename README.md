@@ -163,6 +163,30 @@ another feature's internals.
   link carries `tls=1` when you pair through HTTPS.
 - No analytics, no third-party SDKs, no data leaves your devices.
 
+## Signing
+
+The repo ships **no keystore**. Local builds automatically pick up
+`android/key.properties` when it exists (otherwise Flutter's debug key is used,
+so `flutter run --release` still works).
+
+```bash
+scripts/create_keystore.sh        # keystore + credentials under ~/.alice/mobile-signing (0600)
+scripts/build_apk.sh fdroid       # release APK signed with it
+```
+
+Verify what signed an APK:
+
+```bash
+$ANDROID_SDK_ROOT/build-tools/*/apksigner verify --print-certs \
+  build/app/outputs/flutter-apk/app-arm64-v8a-fdroid-release.apk
+# certificate DN: CN=Alice Mobile, ...
+```
+
+CI signs releases with four repository secrets (`ANDROID_KEYSTORE_BASE64`,
+`ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `ANDROID_STORE_PASSWORD`).
+`scripts/create_keystore.sh` prints the exact `gh secret set` commands. Without
+them the workflow still builds an installable, debug-signed APK.
+
 ## Development
 
 Requirements: Flutter 3.44+, Android SDK 36, JDK 17.
