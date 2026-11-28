@@ -183,7 +183,15 @@ flutter run --dart-define=...   # then pair with code TEST123456
 ```
 
 The mock implements pairing, the JSON-RPC methods the app calls, and a scripted
-turn with streaming, a tool card and an approval prompt.
+turn with streaming, a tool card and an approval prompt. A headless end-to-end
+check of the app's real client against it runs in CI and locally:
+
+```bash
+dart run tool/mock_alice.dart &
+dart run tool/smoke_mock.dart 127.0.0.1 9119
+# smoke: all checks passed   (pairing, sessions, history, projects, shells,
+#                             streaming, tool, approval, completion)
+```
 
 ### Tests
 

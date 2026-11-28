@@ -34,6 +34,21 @@ jobs:
       - name: Tests
         run: flutter test --coverage
 
+      - name: Mock gateway smoke test
+        run: |
+          dart run tool/mock_alice.dart &
+          MOCK_PID=$!
+          for i in $(seq 1 30); do
+            if curl -sf -X POST http://127.0.0.1:9119/api/pair \
+              -H 'content-type: application/json' \
+              -d '{"code":"TEST123456"}' > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          dart run tool/smoke_mock.dart 127.0.0.1 9119
+          kill $MOCK_PID
+
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:
