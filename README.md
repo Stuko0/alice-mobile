@@ -7,6 +7,7 @@ on your own computer.
 
 <p>
   <img alt="CI" src="https://github.com/Stuko0/alice-mobile/actions/workflows/ci.yml/badge.svg">
+  <a href="https://github.com/Stuko0/alice-mobile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Stuko0/alice-mobile?include_prereleases"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white">
   <img alt="Android" src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white">
@@ -85,7 +86,7 @@ alice devices revoke dev_1a2b3c4d
 
 | Channel | How |
 |---|---|
-| GitHub Releases | Download `app-arm64-v8a-fdroid-release.apk` from the latest release |
+| GitHub Releases | [Latest release](https://github.com/Stuko0/alice-mobile/releases/latest) → `app-arm64-v8a-fdroid-release.apk` |
 | Build locally | `scripts/build_apk.sh fdroid` → `build/app/outputs/flutter-apk/` |
 | Install to a device | `scripts/install_apk.sh fdroid` (uses `adb install -r`) |
 | Play flavor | `scripts/build_apk.sh play` |
