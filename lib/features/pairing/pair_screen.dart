@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
-
 import '../../auth/pair_link.dart';
 import '../../auth/pairing_service.dart';
 import '../../auth/server_store.dart';
 import '../../design/theme.dart';
 import '../../net/connection.dart';
+import 'scanner_sheet.dart';
 
 final pairingServiceProvider = Provider<PairingService>(
   (ref) => PairingService(ref.read(httpClientProvider)),
@@ -55,7 +54,7 @@ class _PairScreenState extends ConsumerState<PairScreen> {
     final raw = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => const _ScannerSheet(),
+      builder: (context) => const ScannerSheet(),
     );
     if (raw == null || !mounted) {
       return;
@@ -219,52 +218,6 @@ class _PairScreenState extends ConsumerState<PairScreen> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Text('Pair'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ScannerSheet extends StatefulWidget {
-  const _ScannerSheet();
-
-  @override
-  State<_ScannerSheet> createState() => _ScannerSheetState();
-}
-
-class _ScannerSheetState extends State<_ScannerSheet> {
-  bool _handled = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.of(context).size.height * 0.6,
-      child: Column(
-        children: [
-          const Padding(
-            padding: EdgeInsets.all(12),
-            child: Text('Point the camera at the QR code'),
-          ),
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: MobileScanner(
-                onDetect: (capture) {
-                  if (_handled) {
-                    return;
-                  }
-                  for (final barcode in capture.barcodes) {
-                    final value = barcode.rawValue;
-                    if (value != null && value.isNotEmpty) {
-                      _handled = true;
-                      Navigator.of(context).pop(value);
-                      return;
-                    }
-                  }
-                },
-              ),
-            ),
           ),
         ],
       ),

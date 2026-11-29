@@ -75,6 +75,11 @@ Install the APK (GitHub Releases or your own build), open **Alice**, tap
 **Pair a computer**, scan the QR or type `host`, `port` and the code. That's it:
 the recent sessions appear immediately.
 
+If the camera cannot start (permission refused, no usable camera, another app
+holding it), the scanner says which it is and offers **Open settings**, **Try
+again**, **Scan from a photo** (picks the QR out of a screenshot) and **Type the
+code** — pairing never depends on the camera working.
+
 **3. Revoke any time**
 
 ```bash
