@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../net/server_config.dart';
+import 'pairing_errors.dart';
 
 class PairingException implements Exception {
   const PairingException(this.message);
@@ -58,7 +59,9 @@ class PairingService {
           )
           .timeout(const Duration(seconds: 20));
     } catch (error) {
-      throw PairingException('Could not reach $host:$port — $error');
+      throw PairingException(
+        pairingFailureMessage(host: host, port: port, error: error),
+      );
     }
     if (response.statusCode == 429) {
       throw const PairingException(

@@ -136,7 +136,7 @@ class _PairScreenState extends ConsumerState<PairScreen> {
             ),
             child: const SelectableText(
               'alice pair --mobile\n'
-              '# then: alice serve --host 0.0.0.0 --insecure\n'
+              '# then: alice serve --host 0.0.0.0\n'
               '# or use a Tailscale / Cloudflare tunnel',
               style: TextStyle(
                   fontFamily: 'monospace', fontSize: 12.5, height: 1.5),

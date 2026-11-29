@@ -60,7 +60,7 @@ thumb.
 alice pair --mobile
 
 # reachable from the phone:
-alice serve --host 0.0.0.0 --insecure     # same Wi-Fi (LAN)
+alice serve --host 0.0.0.0                # same Wi-Fi (LAN)
 # or keep it on loopback and expose it through a tunnel (recommended):
 #   tailscale serve 9119      /      cloudflared tunnel --url http://127.0.0.1:9119
 ```
